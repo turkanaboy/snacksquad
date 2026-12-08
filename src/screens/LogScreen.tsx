@@ -161,7 +161,7 @@ export function LogScreen({ client, initialQuery, initialRating = null, replacin
                 </span>
                 <span><b>{snack.name}</b><small>{[snack.brand, snack.category || "Other"].filter(Boolean).join(" · ")}</small></span>
                 <button className="primary-button compact" onClick={() => log(snack, key)} disabled={Boolean(busyKey) || !rating}>
-                  {busyKey === key ? "Saving…" : replacing ? "Use this" : "Log it"}
+                  {busyKey === key ? "Saving…" : !rating ? "Rate it first" : replacing ? "Use this" : "Log it"}
                 </button>
                 {snack.id ? (
                   <button className="text-button" onClick={() => {
@@ -186,7 +186,7 @@ export function LogScreen({ client, initialQuery, initialRating = null, replacin
         <div><h2>Not in the catalog?</h2><p>Manual snacks still count; nutrition awards wait for verification.</p></div>
         <label>Snack name<input value={manualName} onChange={(event) => setManualName(event.target.value)} required /></label>
         <label>Category<select value={manualCategory} onChange={(event) => setManualCategory(event.target.value)}>{categories.map((category) => <option key={category}>{category}</option>)}</select></label>
-        <button className="secondary-button" disabled={Boolean(busyKey) || !rating}>{busyKey === "manual" ? "Adding…" : replacing ? "Add and use" : "Add and log"}</button>
+        <button className="secondary-button" disabled={Boolean(busyKey) || !rating}>{busyKey === "manual" ? "Adding…" : !rating ? "Rate it first" : replacing ? "Add and use" : "Add and log"}</button>
       </form>
 
       {correction?.id ? (
